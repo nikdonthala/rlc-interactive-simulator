@@ -10,3 +10,6 @@ dist-ssr
 Thumbs.db
 .vite
 npm-debug.log*
+
+.vercel
+.env*

@@ -696,12 +696,13 @@ svg {
 
 .btn-violet {
   color: #ffffff;
-  background: linear-gradient(180deg, rgba(45, 90, 74, 0.36), rgba(109, 79, 219, 0.32));
-  border-color: rgba(45, 90, 74, 0.45);
+  background: linear-gradient(180deg, #86ab68, #7ba05b);
+  border-color: #7ba05b;
 }
 
 .btn-violet:hover {
-  background: linear-gradient(180deg, rgba(45, 90, 74, 0.5), rgba(109, 79, 219, 0.42));
+  background: linear-gradient(180deg, #7ba05b, #5f8443);
+  border-color: #5f8443;
 }
 
 .btn-ghost {

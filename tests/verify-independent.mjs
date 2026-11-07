@@ -8,7 +8,7 @@ import {
   calculatePureR, calculatePureL, calculatePureC,
   calculateResonance, frequencySweep, calculateWaveform,
   calculatePhasors, calculatePower, toSI, formatValue, formatPF, formatAngle,
-} from './js/calculations.js';
+} from '../js/calculations.js';
 
 const TWO_PI = 2 * Math.PI;
 let checks = 0;

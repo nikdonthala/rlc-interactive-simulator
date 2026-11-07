@@ -141,14 +141,10 @@ export function mount(container) {
   });
 
   function renderReadouts(res) {
-    const branches = [
-      readout('Resistance branch I<sub>R</sub>', formatValue(res.IR, 3), 'A'),
-      readout(
-        res.nature === 'inductive' ? 'Inductive branch I<sub>L</sub>' : 'Reactive branch I<sub>X</sub>',
-        formatValue(state.type === 'parallel-rc' ? res.IC : res.IL, 3),
-        'A',
-      ),
-    ];
+    /* every branch current is reported separately — no "reactive" catch-all */
+    const branches = [readout('Resistive branch I<sub>R</sub>', formatValue(res.IR, 3), 'A')];
+    if (state.type !== 'parallel-rc') branches.push(readout('Inductive branch I<sub>L</sub>', formatValue(res.IL, 3), 'A'));
+    if (state.type !== 'parallel-rl') branches.push(readout('Capacitive branch I<sub>C</sub>', formatValue(res.IC, 3), 'A'));
 
     const common = [
       readout('Total current <span class="sym">I</span>', formatValue(res.I, 3), 'A', 'hi'),

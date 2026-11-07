@@ -232,9 +232,9 @@ export function mount(container, ctx = {}) {
     renderPlot(
       wavePlot,
       [
-        lineTrace(t, v, { name: 'v(t) V', color: PALETTE.cyan }),
+        lineTrace(t, v, { name: 'v(t) V', color: PALETTE.primary, width: 2.2 }),
         {
-          ...lineTrace(t, i, { name: 'i(t) A', color: PALETTE.amber }),
+          ...lineTrace(t, i, { name: 'i(t) A', color: PALETTE.accent, width: 2, dash: 'dash' }),
           yaxis: 'y2',
         },
       ],
@@ -247,7 +247,8 @@ export function mount(container, ctx = {}) {
           overlaying: 'y',
           side: 'right',
           showgrid: false,
-          color: PALETTE.amber,
+          zeroline: false,
+          color: PALETTE.accent,
         },
         showlegend: true,
       },

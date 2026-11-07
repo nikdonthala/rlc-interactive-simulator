@@ -132,7 +132,7 @@ export function createCircuitScene(container, { compact = false } = {}) {
   controls.dampingFactor = 0.07;
   controls.enablePan = false;
   controls.minDistance = 5.5;
-  controls.maxDistance = 17;
+  controls.maxDistance = 26;
   controls.minPolarAngle = 0.25;
   controls.maxPolarAngle = Math.PI / 2 + 0.18;
   controls.autoRotate = true;
@@ -475,12 +475,36 @@ export function createCircuitScene(container, { compact = false } = {}) {
     renderer.render(scene, camera);
   }
 
+  /*
+   * The circuit is about 9 units wide and 4 units tall, so a narrow panel has a
+   * smaller horizontal field of view and would crop the outer components.
+   * Fit the camera distance to both axes instead of using one fixed distance.
+   */
+  const HOME_DIR = new THREE.Vector3(0.4, 3.4, 9.6).normalize();
+  const HOME_DISTANCE = 10.1;
+
+  function fitCamera(width, height) {
+    const aspect = Math.max(0.5, width / Math.max(1, height));
+    const halfV = Math.tan((camera.fov * Math.PI) / 360);
+    const halfH = halfV * aspect;
+    const distance = Math.max(
+      4.85 / (halfH * 0.84),
+      2.05 / (halfV * 0.86),
+      HOME_DISTANCE,
+    );
+    camera.position.copy(HOME_DIR).multiplyScalar(distance);
+    controls.target.set(0, 0, 0);
+    camera.lookAt(0, 0, 0);
+    controls.update();
+  }
+
   function resize() {
     const width = container.clientWidth || 320;
     const height = container.clientHeight || 260;
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     camera.updateProjectionMatrix();
+    fitCamera(width, height);
   }
 
   const resizeObserver =

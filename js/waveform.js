@@ -259,9 +259,9 @@ export function mount(container) {
     renderPlot(
       chart,
       [
-        lineTrace(t, v, { name: 'v(t) V', color: PALETTE.cyan, width: 2.2 }),
+        lineTrace(t, v, { name: 'v(t) V', color: PALETTE.primary, width: 2.2 }),
         {
-          ...lineTrace(t, i, { name: 'i(t) A', color: PALETTE.amber, width: 2 }),
+          ...lineTrace(t, i, { name: 'i(t) A', color: PALETTE.accent, width: 2, dash: 'dash' }),
           yaxis: 'y2',
         },
       ],
@@ -269,7 +269,7 @@ export function mount(container) {
         margin: { l: 58, r: 58, t: 12, b: 46 },
         xaxis: { title: { text: 'time (ms)' }, gridcolor: 'rgba(38,53,46,.12)' },
         yaxis: { title: { text: 'voltage (V)' }, gridcolor: 'rgba(38,53,46,.12)' },
-        yaxis2: { title: { text: 'current (A)' }, overlaying: 'y', side: 'right', showgrid: false, color: PALETTE.amber },
+        yaxis2: { title: { text: 'current (A)' }, overlaying: 'y', side: 'right', showgrid: false, zeroline: false, color: PALETTE.accent },
         shapes: [
           {
             type: 'line',

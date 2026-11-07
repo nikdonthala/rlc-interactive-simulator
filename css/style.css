@@ -396,6 +396,20 @@ svg {
   opacity: 0.5;
 }
 
+.app-foot a {
+  color: #c6dfae;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(198, 223, 174, 0.45);
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.app-foot a:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
 .page {
   display: flex;
   flex-direction: column;

@@ -200,6 +200,8 @@ form factor = π/(2√2) ≈ 1.11                  peak factor = √2 ≈ 1.414
 
 **Result: 77 assertions pass, 0 fail.**
 
+A second, independent audit (`node tests/verify-independent.mjs`) recomputes every quantity from first principles — its own reactance, impedance, admittance, root solving and component-waveform maths — and compares against the engine over randomised operating points: 22,619 checks across series, parallel, resonance, phasors, power, unit conversion and formatting.
+
 The production build was additionally driven through headless Chrome: all nine routes render, the 3D canvas mounts, changing R updates results and the schematic live, the resonance page reports fr ≈ 50.33 Hz, the waveform page reports form factor 1.1107 and peak factor 1.4142, recording a lab reading persists to localStorage, and the mobile layout has no horizontal overflow — with zero console errors.
 
 ## Results

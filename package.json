@@ -1,0 +1,24 @@
+{
+  "name": "rlc-interactive-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Software-based interactive AC circuit simulator for analysis of RL, RC and RLC circuits.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/verify-calculations.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "lucide": "^1.70.0",
+    "plotly.js-dist-min": "^4.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.6"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive AC circuit simulator for series and parallel RL, RC and RLC circuits — impedance, phase angle, power, resonance, phasors, waveforms and a virtual laboratory."
+    />
+    <meta name="theme-color" content="#070B18" />
+    <title>RLC Circuit Interactive Simulator</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1324'/%3E%3Cpath d='M8 34c4 0 4-12 8-12s4 20 8 20 4-16 8-16 4 12 8 12 4-8 8-8' stroke='%2335D9FF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">Skip to main content</a>
+
+    <div class="app-shell">
+      <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26">
+              <path
+                d="M3 18c2.2 0 2.2-8 4.4-8S9.6 26 11.8 26s2.2-14 4.4-14 2.2 9 4.4 9 2.2-5 4.4-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>RLC Simulator</strong>
+            <span>AC Circuit Laboratory</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item" href="#/dashboard" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-item" href="#/fundamentals" data-route="fundamentals"><i data-lucide="book-open"></i><span>Circuit Fundamentals</span></a>
+
+          <p class="nav-label">Simulation</p>
+          <a class="nav-item" href="#/series" data-route="series"><i data-lucide="activity"></i><span>Series Simulator</span></a>
+          <a class="nav-item" href="#/parallel" data-route="parallel"><i data-lucide="git-fork"></i><span>Parallel Simulator</span></a>
+          <a class="nav-item" href="#/resonance" data-route="resonance"><i data-lucide="radio"></i><span>Resonance Analyzer</span></a>
+          <a class="nav-item" href="#/waveform" data-route="waveform"><i data-lucide="waves"></i><span>Waveform Analyzer</span></a>
+          <a class="nav-item" href="#/phasor" data-route="phasor"><i data-lucide="compass"></i><span>Phasor &amp; Power</span></a>
+
+          <p class="nav-label">Laboratory</p>
+          <a class="nav-item" href="#/lab" data-route="lab"><i data-lucide="flask-conical"></i><span>Virtual Laboratory</span></a>
+          <a class="nav-item" href="#/about" data-route="about"><i data-lucide="info"></i><span>About the Project</span></a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-note">
+            <i data-lucide="graduation-cap"></i>
+            <div>
+              <strong>BEE Unit II</strong>
+              <span>Exp. 6 — Series RL, RC &amp; RLC</span>
+            </div>
+          </div>
+          <p class="sidebar-disclaimer">All results are simulated from circuit theory. No physical instrument is used.</p>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-title">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Interactive AC circuit analysis workspace</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="chip chip-live"><span class="dot"></span>Simulated</span>
+            <button class="btn btn-ghost btn-sm" id="reset-all" title="Clear saved settings and observations">
+              <i data-lucide="rotate-ccw"></i><span>Reset data</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="view" tabindex="-1"></main>
+
+        <footer class="app-foot">
+          <span>RLC Circuit Interactive Simulator — software-only virtual laboratory</span>
+          <span class="foot-sep">•</span>
+          <span>BEE Unit II · Laboratory Experiment 6</span>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

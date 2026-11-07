@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Responsive behaviour
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+    padding: 26px;
+  }
+
+  .sim-body {
+    grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1120px) {
+  .hero,
+  .project-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-canvas {
+    height: 300px;
+    order: -1;
+  }
+
+  .split,
+  .lab-grid,
+  .learn-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .menu-btn {
+    display: inline-grid !important;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-102%);
+    transition: transform 0.24s ease;
+    box-shadow: 0 30px 60px -20px #000;
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(4, 8, 16, 0.65);
+    backdrop-filter: blur(2px);
+  }
+
+  .topbar {
+    padding: 11px 16px;
+  }
+
+  #view {
+    padding: 18px 16px 40px;
+  }
+
+  .sim-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .hero-canvas {
+    height: 240px;
+  }
+
+  .hero-metrics {
+    gap: 16px;
+  }
+
+  .topbar-title p {
+    display: none;
+  }
+
+  .topbar-actions .chip {
+    display: none;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .three-wrap {
+    height: 300px;
+  }
+
+  .plot {
+    height: 260px;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  .app-foot {
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+  }
+
+  .foot-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .btn {
+    padding: 8px 12px;
+  }
+
+  .sim-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

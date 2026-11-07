@@ -18,9 +18,14 @@ export function mount(container) {
             Laboratory Experiment 6.
           </p>
         </div>
-        <div class="row">
-          <a class="btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${icon('external-link')}GitHub repository</a>
-          <a class="btn btn-primary" href="${DEPLOY_URL}" target="_blank" rel="noopener noreferrer">${icon('external-link')}Live deployment</a>
+        <div class="stack" style="align-items:flex-end;gap:8px">
+          <div class="row">
+            <a class="btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${icon('external-link')}GitHub repository</a>
+            <a class="btn btn-primary" href="${DEPLOY_URL}" target="_blank" rel="noopener noreferrer">${icon('external-link')}Live deployment</a>
+          </div>
+          <p class="small muted" style="text-align:right;max-width:38ch">
+            The source repository is private — sign in to GitHub with collaborator access to open it.
+          </p>
         </div>
       </div>
 

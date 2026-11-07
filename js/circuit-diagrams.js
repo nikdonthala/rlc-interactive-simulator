@@ -17,7 +17,7 @@ const LABELS = { res: 'R', ind: 'L', cap: 'C' };
 function sourceSymbol(x, y) {
   return `
     <circle class="comp" cx="${x}" cy="${y}" r="26" />
-    <path d="M${x - 12} ${y} C ${x - 6} ${y - 13}, ${x + 6} ${y - 13}, ${x + 12} ${y} C ${x + 6} ${y + 13}, ${x - 6} ${y + 13}, ${x - 12} ${y}" fill="none" stroke="#35D9FF" stroke-width="1.8" />
+    <path d="M${x - 12} ${y} C ${x - 6} ${y - 13}, ${x + 6} ${y - 13}, ${x + 12} ${y} C ${x + 6} ${y + 13}, ${x - 6} ${y + 13}, ${x - 12} ${y}" fill="none" stroke="#2d5a4a" stroke-width="1.8" />
     <text x="${x}" y="${y + 44}" text-anchor="middle" class="lbl">AC source</text>
   `;
 }
@@ -215,27 +215,27 @@ export function phaseRelationshipSVG(type) {
   const isRc = type === 'series-rc';
   const label = isRl ? 'I lags V by φ' : isRc ? 'I leads V by φ' : 'I and V in phase at resonance';
   const current = isRl
-    ? `<path d="M90 110 L250 110" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-g)" />`
+    ? `<path d="M90 110 L250 110" stroke="#1b6b52" stroke-width="2" marker-end="url(#arrow-g)" />`
     : isRc
-      ? `<path d="M90 110 L250 40" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-g)" />`
-      : `<path d="M90 110 L250 110" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-g)" />`;
+      ? `<path d="M90 110 L250 40" stroke="#1b6b52" stroke-width="2" marker-end="url(#arrow-g)" />`
+      : `<path d="M90 110 L250 110" stroke="#1b6b52" stroke-width="2" marker-end="url(#arrow-g)" />`;
   const voltage = isRl
-    ? `<path d="M90 110 L250 30" stroke="#35D9FF" stroke-width="2" marker-end="url(#arrow-c)" />`
+    ? `<path d="M90 110 L250 30" stroke="#2d5a4a" stroke-width="2" marker-end="url(#arrow-c)" />`
     : isRc
-      ? `<path d="M90 110 L250 30" stroke="#35D9FF" stroke-width="2" marker-end="url(#arrow-c)" />`
-      : `<path d="M90 110 L250 110" stroke="#35D9FF" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-c)" />`;
+      ? `<path d="M90 110 L250 30" stroke="#2d5a4a" stroke-width="2" marker-end="url(#arrow-c)" />`
+      : `<path d="M90 110 L250 110" stroke="#2d5a4a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-c)" />`;
 
   return `<svg viewBox="0 0 300 160" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <marker id="arrow-c" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#35D9FF" /></marker>
-      <marker id="arrow-g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#34D399" /></marker>
+      <marker id="arrow-c" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#2d5a4a" /></marker>
+      <marker id="arrow-g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#1b6b52" /></marker>
     </defs>
-    <path d="M90 110 H250" stroke="rgba(154,169,194,.3)" stroke-width="1" stroke-dasharray="3 3" />
-    <path d="M90 110 V30" stroke="rgba(154,169,194,.3)" stroke-width="1" stroke-dasharray="3 3" />
+    <path d="M90 110 H250" stroke="rgba(38,53,46,.3)" stroke-width="1" stroke-dasharray="3 3" />
+    <path d="M90 110 V30" stroke="rgba(38,53,46,.3)" stroke-width="1" stroke-dasharray="3 3" />
     ${voltage}
     ${current}
-    <text x="258" y="34" class="lbl" fill="#35D9FF">V</text>
-    <text x="258" y="114" class="lbl" fill="#34D399">I</text>
+    <text x="258" y="34" class="lbl" fill="#2d5a4a">V</text>
+    <text x="258" y="114" class="lbl" fill="#1b6b52">I</text>
     <text x="90" y="140" class="lbl">${label}</text>
   </svg>`;
 }

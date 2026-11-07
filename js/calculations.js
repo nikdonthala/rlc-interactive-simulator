@@ -692,11 +692,11 @@ export function calculatePhasors({ R, L, C, V, f }) {
   if (!res.ok) return res;
 
   const phasors = [
-    { id: 'VR', label: 'V_R', magnitude: res.VR, angleDeg: 0, color: '#35D9FF' },
-    { id: 'VL', label: 'V_L', magnitude: res.VL, angleDeg: 90, color: '#FBBF24' },
-    { id: 'VC', label: 'V_C', magnitude: res.VC, angleDeg: -90, color: '#9B7CFF' },
-    { id: 'I', label: 'I', magnitude: res.I, angleDeg: -res.phiDeg, color: '#34D399' },
-    { id: 'V', label: 'V', magnitude: res.V, angleDeg: 0, color: '#3485FF' },
+    { id: 'VR', label: 'V_R', magnitude: res.VR, angleDeg: 0, color: '#2d5a4a' },
+    { id: 'VL', label: 'V_L', magnitude: res.VL, angleDeg: 90, color: '#7ba05b' },
+    { id: 'VC', label: 'V_C', magnitude: res.VC, angleDeg: -90, color: '#a9761f' },
+    { id: 'I', label: 'I', magnitude: res.I, angleDeg: -res.phiDeg, color: '#1b6b52' },
+    { id: 'V', label: 'V', magnitude: res.V, angleDeg: 0, color: '#0d4c3c' },
   ];
 
   return { ...res, phasors };

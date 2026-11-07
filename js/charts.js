@@ -1,31 +1,37 @@
 /**
- * Plotly helpers — one consistent dark scientific theme for every chart.
+ * Plotly helpers — one consistent, light "forest laboratory" theme for every
+ * chart: alabaster/white plot areas, dark slate green primary series, moss
+ * green secondary series and deep jungle green markers.
  */
 
 import Plotly from 'plotly.js-dist-min';
 import { mergeDeep } from './ui.js';
 
-const FONT = { family: 'Inter, system-ui, sans-serif', size: 11, color: '#9AA9C2' };
+const FONT = { family: 'Inter, system-ui, sans-serif', size: 11, color: '#68756B' };
 
 export const PALETTE = {
-  cyan: '#35D9FF',
-  blue: '#3485FF',
-  violet: '#9B7CFF',
-  amber: '#FBBF24',
-  green: '#34D399',
-  red: '#F87171',
-  pink: '#F472B6',
-  muted: '#7E8CA6',
+  primary: '#2D5A4A',
+  accent: '#7BA05B',
+  deep: '#0D4C3C',
+  amber: '#A9761F',
+  green: '#2F7D5E',
+  red: '#B4453A',
+  muted: '#8A968D',
+  /* aliases so existing modules keep their series colours */
+  cyan: '#2D5A4A',
+  blue: '#0D4C3C',
+  violet: '#7BA05B',
+  pink: '#B4453A',
 };
 
 function axis(title) {
   return {
     title: { text: title, font: { ...FONT, size: 11 }, standoff: 10 },
-    gridcolor: 'rgba(154,169,194,0.12)',
-    zerolinecolor: 'rgba(154,169,194,0.22)',
-    linecolor: 'rgba(154,169,194,0.18)',
-    tickcolor: 'rgba(154,169,194,0.18)',
-    tickfont: FONT,
+    gridcolor: 'rgba(38,53,46,0.10)',
+    zerolinecolor: 'rgba(38,53,46,0.18)',
+    linecolor: 'rgba(38,53,46,0.16)',
+    tickcolor: 'rgba(38,53,46,0.16)',
+    tickfont: { ...FONT, color: '#4F5C53' },
     automargin: true,
   };
 }
@@ -39,15 +45,15 @@ export function baseLayout(extra = {}) {
       margin: { l: 62, r: 22, t: 16, b: 48 },
       hovermode: 'x unified',
       hoverlabel: {
-        bgcolor: 'rgba(11,19,36,0.96)',
-        bordercolor: 'rgba(53,217,255,0.35)',
-        font: { ...FONT, size: 11.5, color: '#E7F1FF' },
+        bgcolor: '#FFFFFF',
+        bordercolor: '#DEDCD2',
+        font: { ...FONT, size: 11.5, color: '#26352E' },
       },
       legend: {
         orientation: 'h',
         y: 1.12,
         x: 0,
-        font: { ...FONT, size: 10.5 },
+        font: { ...FONT, size: 10.5, color: '#4F5C53' },
         bgcolor: 'rgba(0,0,0,0)',
       },
       xaxis: axis(''),
@@ -59,9 +65,9 @@ export function baseLayout(extra = {}) {
 }
 
 /**
- * Build a Plotly trace.
+ * Build a Plotly line trace.
  */
-export function lineTrace(x, y, { name = '', color = PALETTE.cyan, dash = 'solid', width = 2, fill, hovertemplate } = {}) {
+export function lineTrace(x, y, { name = '', color = PALETTE.primary, dash = 'solid', width = 2, fill, hovertemplate } = {}) {
   return {
     x,
     y,
@@ -70,12 +76,12 @@ export function lineTrace(x, y, { name = '', color = PALETTE.cyan, dash = 'solid
     name,
     line: { color, width, dash, shape: 'spline', smoothing: 0.4 },
     fill: fill || 'none',
-    fillcolor: fill ? (fill === 'tozeroy' ? 'rgba(53,217,255,0.08)' : fill) : undefined,
+    fillcolor: fill ? (fill === 'tozeroy' ? 'rgba(123,160,91,0.12)' : fill) : undefined,
     hovertemplate: hovertemplate || `${name ? `${name}: ` : ''}%{y:.4~f}<extra></extra>`,
   };
 }
 
-export function markerTrace(x, y, { name = '', color = PALETTE.amber, symbol = 'circle', size = 9, text } = {}) {
+export function markerTrace(x, y, { name = '', color = PALETTE.deep, symbol = 'circle', size = 9, text } = {}) {
   return {
     x,
     y,
@@ -85,7 +91,7 @@ export function markerTrace(x, y, { name = '', color = PALETTE.amber, symbol = '
     text: text || undefined,
     textposition: 'top center',
     textfont: { ...FONT, size: 10, color },
-    marker: { color, size, symbol, line: { color: '#0B1324', width: 2 } },
+    marker: { color, size, symbol, line: { color: '#FFFFFF', width: 2 } },
     hovertemplate: `${name ? `${name}: ` : ''}%{x:.2f}, %{y:.2f}<extra></extra>`,
   };
 }

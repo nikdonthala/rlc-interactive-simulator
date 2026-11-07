@@ -52,7 +52,7 @@
     top: 0;
     transform: translateX(-102%);
     transition: transform 0.24s ease;
-    box-shadow: 0 30px 60px -20px #000;
+    box-shadow: 0 30px 60px -24px rgba(13, 45, 36, 0.55);
   }
 
   .sidebar.open {
@@ -63,7 +63,7 @@
     position: fixed;
     inset: 0;
     z-index: 65;
-    background: rgba(4, 8, 16, 0.65);
+    background: rgba(13, 45, 36, 0.42);
     backdrop-filter: blur(2px);
   }
 

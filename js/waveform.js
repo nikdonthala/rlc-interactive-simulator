@@ -267,8 +267,8 @@ export function mount(container) {
       ],
       {
         margin: { l: 58, r: 58, t: 12, b: 46 },
-        xaxis: { title: { text: 'time (ms)' }, gridcolor: 'rgba(154,169,194,.12)' },
-        yaxis: { title: { text: 'voltage (V)' }, gridcolor: 'rgba(154,169,194,.12)' },
+        xaxis: { title: { text: 'time (ms)' }, gridcolor: 'rgba(38,53,46,.12)' },
+        yaxis: { title: { text: 'voltage (V)' }, gridcolor: 'rgba(38,53,46,.12)' },
         yaxis2: { title: { text: 'current (A)' }, overlaying: 'y', side: 'right', showgrid: false, color: PALETTE.amber },
         shapes: [
           {
@@ -278,7 +278,7 @@ export function mount(container) {
             y0: 0,
             y1: 1,
             yref: 'paper',
-            line: { color: 'rgba(52,211,153,.9)', width: 1.2, dash: 'dot' },
+            line: { color: 'rgba(47,125,94,.9)', width: 1.2, dash: 'dot' },
           },
         ],
       },

@@ -166,7 +166,7 @@ export function mount(container, ctx = {}) {
         <div class="project-panel">
           <div>
             <p class="small" style="line-height:1.7;color:var(--muted)">
-              The simulator covers the whole of <strong style="color:#e8f1ff">BEE Unit II — Steady State AC Circuits</strong>:
+              The simulator covers the whole of <strong style="color:#26352e">BEE Unit II — Steady State AC Circuits</strong>:
               representation of sinusoidal waveforms, average and RMS values, form factor and peak factor, phasor
               representation, single-phase AC circuits, pure R, L and C circuits, series RL, RC and RLC circuits,
               real, reactive and apparent power and power factor.

@@ -5,7 +5,7 @@
 A software-only virtual electrical laboratory for steady-state single-phase AC circuits, built for **BEE Unit II — Steady State AC Circuits** and **Laboratory Experiment 6: Analysis of series RL, RC and RLC circuits**.
 
 **Live application:** https://rlc-simulator-circuit.vercel.app
-**Repository:** https://github.com/nikdonthala/rlc-interactive-simulator
+**Repository:** https://github.com/nikdonthala/rlc-interactive-simulator (private — requires collaborator access)
 
 ---
 
@@ -61,6 +61,25 @@ Physical laboratories are constrained by equipment availability, bench time and 
 - **GitHub + Vercel** — source hosting and static deployment
 
 No backend, database, API key, authentication or paid service is used.
+
+## Design system
+
+The interface uses a single natural palette, defined once as CSS custom properties in `css/style.css` and consumed everywhere (no per-component colour literals):
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--color-alabaster` | `#F4F1EB` | application and page background |
+| `--color-dark-slate-green` | `#2D5A4A` | sidebar, primary buttons, active navigation, primary chart series |
+| `--color-moss-green` | `#7BA05B` | accents, sliders, highlights, secondary chart series |
+| `--color-dark-jungle-green` | `#0D4C3C` | headings, deep surfaces, footer, important markers |
+| `--color-text-primary` | `#26352E` | body text |
+| `--color-text-secondary` | `#68756B` | secondary text |
+| `--color-card` | `#FFFFFF` | cards and panels |
+| `--color-border` | `#DEDCD2` | borders and dividers |
+| `--color-input` | `#FAF9F6` | inputs and inset panels |
+| `--color-muted-green` | `#E7EDE4` | table headers and muted fills |
+
+The design is intentionally restrained: flat surfaces, soft warm shadows, no neon glows. Body text on alabaster measures 11.4:1 contrast.
 
 ## System architecture
 

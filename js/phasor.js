@@ -48,52 +48,52 @@ export function phasorDiagramSVG(result) {
   return `
   <svg viewBox="0 0 380 300" role="img" aria-label="Phasor diagram of a series RLC circuit" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <marker id="ph-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#35D9FF" /></marker>
-      <marker id="ph-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#FBBF24" /></marker>
-      <marker id="ph-violet" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#9B7CFF" /></marker>
-      <marker id="ph-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#3485FF" /></marker>
-      <marker id="ph-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#34D399" /></marker>
+      <marker id="ph-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#2d5a4a" /></marker>
+      <marker id="ph-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#7ba05b" /></marker>
+      <marker id="ph-violet" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#a9761f" /></marker>
+      <marker id="ph-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#0d4c3c" /></marker>
+      <marker id="ph-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#1b6b52" /></marker>
     </defs>
 
-    <line x1="${CX - 150}" y1="${CY}" x2="${CX + 150}" y2="${CY}" stroke="rgba(154,169,194,.22)" stroke-width="1" />
-    <line x1="${CX}" y1="${CY - 150}" x2="${CX}" y2="${CY + 60}" stroke="rgba(154,169,194,.22)" stroke-width="1" />
-    <text x="${CX + 140}" y="${CY - 8}" fill="#7E8CA6" style="font-size:9px">real</text>
-    <text x="${CX + 6}" y="${CY - 138}" fill="#7E8CA6" style="font-size:9px">+j</text>
+    <line x1="${CX - 150}" y1="${CY}" x2="${CX + 150}" y2="${CY}" stroke="rgba(38,53,46,.22)" stroke-width="1" />
+    <line x1="${CX}" y1="${CY - 150}" x2="${CX}" y2="${CY + 60}" stroke="rgba(38,53,46,.22)" stroke-width="1" />
+    <text x="${CX + 140}" y="${CY - 8}" fill="#68756b" style="font-size:9px">real</text>
+    <text x="${CX + 6}" y="${CY - 138}" fill="#68756b" style="font-size:9px">+j</text>
 
-    ${arrow([CX, CY], [CX + 120, CY], '#35D9FF', 2, '5 4').replace('/>', ' marker-end="url(#ph-cyan)" />')}
-    ${arrow([CX, CY], vl, '#FBBF24', 2).replace('/>', ' marker-end="url(#ph-amber)" />')}
-    ${arrow([CX, CY], vc, '#9B7CFF', 2).replace('/>', ' marker-end="url(#ph-violet)" />')}
-    ${arrow([CX, CY], v, '#3485FF', 3).replace('/>', ' marker-end="url(#ph-blue)" />')}
-    ${arrow([CX, CY], iEnd, '#34D399', 2).replace('/>', ' marker-end="url(#ph-green)" />')}
+    ${arrow([CX, CY], [CX + 120, CY], '#2d5a4a', 2, '5 4').replace('/>', ' marker-end="url(#ph-cyan)" />')}
+    ${arrow([CX, CY], vl, '#7ba05b', 2).replace('/>', ' marker-end="url(#ph-amber)" />')}
+    ${arrow([CX, CY], vc, '#a9761f', 2).replace('/>', ' marker-end="url(#ph-violet)" />')}
+    ${arrow([CX, CY], v, '#0d4c3c', 3).replace('/>', ' marker-end="url(#ph-blue)" />')}
+    ${arrow([CX, CY], iEnd, '#1b6b52', 2).replace('/>', ' marker-end="url(#ph-green)" />')}
 
-    ${dot([CX, CY], '#35D9FF')}
-    ${dot(vr, '#35D9FF')}
-    ${dot(vl, '#FBBF24')}
-    ${dot(vc, '#9B7CFF')}
-    ${dot(v, '#3485FF')}
-    ${dot(iEnd, '#34D399')}
+    ${dot([CX, CY], '#2d5a4a')}
+    ${dot(vr, '#2d5a4a')}
+    ${dot(vl, '#7ba05b')}
+    ${dot(vc, '#a9761f')}
+    ${dot(v, '#0d4c3c')}
+    ${dot(iEnd, '#1b6b52')}
 
-    ${label(vr, `V_R = ${formatValue(VR, 1)} V`, '#35D9FF', 6, -8)}
-    ${label(vl, `V_L = ${formatValue(VL, 1)} V`, '#FBBF24', 6, -6)}
-    ${label(vc, `V_C = ${formatValue(VC, 1)} V`, '#9B7CFF', 6, 14)}
-    ${label(v, `V = ${formatValue(V, 1)} V`, '#3485FF', 6, -8)}
-    ${label(iEnd, `I = ${formatValue(I, 3)} A (reference)`, '#34D399', -10, 18)}
+    ${label(vr, `V_R = ${formatValue(VR, 1)} V`, '#2d5a4a', 6, -8)}
+    ${label(vl, `V_L = ${formatValue(VL, 1)} V`, '#7ba05b', 6, -6)}
+    ${label(vc, `V_C = ${formatValue(VC, 1)} V`, '#a9761f', 6, 14)}
+    ${label(v, `V = ${formatValue(V, 1)} V`, '#0d4c3c', 6, -8)}
+    ${label(iEnd, `I = ${formatValue(I, 3)} A (reference)`, '#1b6b52', -10, 18)}
 
     <path d="M ${CX + phiArcR} ${CY} A ${phiArcR} ${phiArcR} 0 0 ${sweep} ${arcEnd[0]} ${arcEnd[1]}"
-      fill="none" stroke="#34D399" stroke-width="1.1" stroke-dasharray="3 3" />
-    <text x="${CX + phiArcR + 4}" y="${CY - 8}" fill="#34D399" style="font-size:9.5px">φ = ${phiDeg.toFixed(2)}°</text>
+      fill="none" stroke="#1b6b52" stroke-width="1.1" stroke-dasharray="3 3" />
+    <text x="${CX + phiArcR + 4}" y="${CY - 8}" fill="#1b6b52" style="font-size:9.5px">φ = ${phiDeg.toFixed(2)}°</text>
 
     <g style="font-size:9.5px">
-      <rect x="14" y="14" width="9" height="9" fill="#35D9FF" rx="2" />
-      <text x="28" y="22" fill="#9AA9C2">V_R</text>
-      <rect x="62" y="14" width="9" height="9" fill="#FBBF24" rx="2" />
-      <text x="76" y="22" fill="#9AA9C2">V_L</text>
-      <rect x="110" y="14" width="9" height="9" fill="#9B7CFF" rx="2" />
-      <text x="124" y="22" fill="#9AA9C2">V_C</text>
-      <rect x="158" y="14" width="9" height="9" fill="#3485FF" rx="2" />
-      <text x="172" y="22" fill="#9AA9C2">V</text>
-      <rect x="196" y="14" width="9" height="9" fill="#34D399" rx="2" />
-      <text x="210" y="22" fill="#9AA9C2">I</text>
+      <rect x="14" y="14" width="9" height="9" fill="#2d5a4a" rx="2" />
+      <text x="28" y="22" fill="#68756b">V_R</text>
+      <rect x="62" y="14" width="9" height="9" fill="#7ba05b" rx="2" />
+      <text x="76" y="22" fill="#68756b">V_L</text>
+      <rect x="110" y="14" width="9" height="9" fill="#a9761f" rx="2" />
+      <text x="124" y="22" fill="#68756b">V_C</text>
+      <rect x="158" y="14" width="9" height="9" fill="#0d4c3c" rx="2" />
+      <text x="172" y="22" fill="#68756b">V</text>
+      <rect x="196" y="14" width="9" height="9" fill="#1b6b52" rx="2" />
+      <text x="210" y="22" fill="#68756b">I</text>
     </g>
   </svg>`;
 }

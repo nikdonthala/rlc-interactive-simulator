@@ -114,7 +114,7 @@ export function createCircuitScene(container, { compact = false } = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
   renderer.domElement.setAttribute('aria-label', 'Interactive 3D series RLC circuit');
@@ -122,7 +122,7 @@ export function createCircuitScene(container, { compact = false } = {}) {
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x050a14, 14, 30);
+  scene.fog = new THREE.Fog(0xf4f1eb, 18, 34);
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(0.4, 3.4, 9.6);
@@ -141,46 +141,46 @@ export function createCircuitScene(container, { compact = false } = {}) {
 
   /* ------------------------------------------------------------- lighting -- */
 
-  scene.add(new THREE.AmbientLight(0x8fabd6, 1.15));
+  scene.add(new THREE.AmbientLight(0xfff6e8, 1.55));
 
-  const key = new THREE.DirectionalLight(0xbfe8ff, 2.1);
+  const key = new THREE.DirectionalLight(0xffffff, 2.35);
   key.position.set(4.5, 7, 5.5);
   scene.add(key);
 
-  const cyanLight = new THREE.PointLight(0x35d9ff, 26, 16, 2);
-  cyanLight.position.set(-5, 2.6, 3.2);
-  scene.add(cyanLight);
+  const mossLight = new THREE.PointLight(0x7ba05b, 15, 18, 2);
+  mossLight.position.set(-5, 2.6, 3.2);
+  scene.add(mossLight);
 
-  const violetLight = new THREE.PointLight(0x9b7cff, 20, 16, 2);
-  violetLight.position.set(4.4, -2.4, 2.6);
-  scene.add(violetLight);
+  const warmLight = new THREE.PointLight(0xf0dcb8, 13, 18, 2);
+  warmLight.position.set(4.4, -2.4, 2.6);
+  scene.add(warmLight);
 
-  const rim = new THREE.DirectionalLight(0x3485ff, 1.1);
+  const rim = new THREE.DirectionalLight(0x2d5a4a, 0.85);
   rim.position.set(-3, -4, -5);
   scene.add(rim);
 
   /* ------------------------------------------------------------ materials -- */
 
   const wireMaterial = new THREE.MeshStandardMaterial({
-    color: 0x9fb6d4,
-    metalness: 0.95,
-    roughness: 0.32,
-    emissive: hexToColor(0x0b2233),
-    emissiveIntensity: 0.5,
+    color: 0x2d5a4a,
+    metalness: 0.7,
+    roughness: 0.38,
+    emissive: hexToColor(0x1d5c46),
+    emissiveIntensity: 0.22,
   });
 
   const copperMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc97a34,
-    metalness: 0.95,
-    roughness: 0.28,
-    emissive: hexToColor(0x2a1204),
-    emissiveIntensity: 0.4,
+    color: 0xb87333,
+    metalness: 0.9,
+    roughness: 0.3,
+    emissive: hexToColor(0x3a1e0c),
+    emissiveIntensity: 0.16,
   });
 
   const metalMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc3d2e6,
-    metalness: 1,
-    roughness: 0.22,
+    color: 0xcfd3c9,
+    metalness: 0.95,
+    roughness: 0.3,
   });
 
   const circuit = new THREE.Group();
@@ -255,9 +255,9 @@ export function createCircuitScene(container, { compact = false } = {}) {
   const resistorBody = new THREE.Mesh(
     new THREE.CylinderGeometry(0.23, 0.23, 1.24, 28, 1),
     new THREE.MeshStandardMaterial({
-      color: 0xe3e9f4,
-      metalness: 0.25,
-      roughness: 0.45,
+      color: 0xf0e9d8,
+      metalness: 0.2,
+      roughness: 0.5,
     }),
   );
   resistorBody.rotation.z = Math.PI / 2;
@@ -336,11 +336,11 @@ export function createCircuitScene(container, { compact = false } = {}) {
   const capBody = new THREE.Mesh(
     new THREE.CylinderGeometry(0.33, 0.33, 0.92, 26, 1),
     new THREE.MeshStandardMaterial({
-      color: 0x162a44,
-      metalness: 0.6,
-      roughness: 0.34,
-      emissive: hexToColor(0x0a2740),
-      emissiveIntensity: 0.55,
+      color: 0x14453a,
+      metalness: 0.45,
+      roughness: 0.4,
+      emissive: hexToColor(0x0d4c3c),
+      emissiveIntensity: 0.3,
     }),
   );
   capacitor.add(capBody);
@@ -348,10 +348,10 @@ export function createCircuitScene(container, { compact = false } = {}) {
   const capStripe = new THREE.Mesh(
     new THREE.CylinderGeometry(0.335, 0.335, 0.12, 26, 1),
     new THREE.MeshStandardMaterial({
-      color: 0x35d9ff,
-      emissive: hexToColor(0x35d9ff),
-      emissiveIntensity: 1.4,
-      roughness: 0.3,
+      color: 0x7ba05b,
+      emissive: hexToColor(0x7ba05b),
+      emissiveIntensity: 0.5,
+      roughness: 0.35,
     }),
   );
   capStripe.position.y = 0.14;
@@ -372,11 +372,11 @@ export function createCircuitScene(container, { compact = false } = {}) {
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(0.62, 0.055, 12, 48),
     new THREE.MeshStandardMaterial({
-      color: 0x35d9ff,
-      emissive: hexToColor(0x35d9ff),
-      emissiveIntensity: 1.1,
-      metalness: 0.6,
-      roughness: 0.3,
+      color: 0x2d5a4a,
+      emissive: hexToColor(0x2d5a4a),
+      emissiveIntensity: 0.45,
+      metalness: 0.55,
+      roughness: 0.35,
     }),
   );
   source.add(ring);
@@ -390,9 +390,9 @@ export function createCircuitScene(container, { compact = false } = {}) {
   const sineLine = new THREE.Mesh(
     new THREE.TubeGeometry(sineCurve, 48, 0.018, 6, false),
     new THREE.MeshStandardMaterial({
-      color: 0xbfefff,
-      emissive: hexToColor(0x35d9ff),
-      emissiveIntensity: 1.6,
+      color: 0xe8f0df,
+      emissive: hexToColor(0x7ba05b),
+      emissiveIntensity: 0.65,
       roughness: 0.4,
     }),
   );
@@ -416,12 +416,12 @@ export function createCircuitScene(container, { compact = false } = {}) {
   particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
   const particleMaterial = new THREE.PointsMaterial({
-    color: 0x7ff0ff,
+    color: 0x2d5a4a,
     size: compact ? 0.1 : 0.085,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.85,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     sizeAttenuation: true,
   });
 
@@ -463,12 +463,12 @@ export function createCircuitScene(container, { compact = false } = {}) {
     if (running) phase += dt * speed;
 
     const pulse = Math.abs(Math.sin(phase));
-    wireMaterial.emissiveIntensity = 0.25 + pulse * 1.1;
-    ring.material.emissiveIntensity = 0.8 + pulse * 1.4;
-    sineLine.material.emissiveIntensity = 1.1 + pulse * 1.8;
-    capStripe.material.emissiveIntensity = 0.7 + pulse * 1.6;
-    copperMaterial.emissiveIntensity = 0.25 + pulse * 0.5;
-    particleMaterial.opacity = 0.35 + pulse * 0.6;
+    wireMaterial.emissiveIntensity = 0.16 + pulse * 0.26;
+    ring.material.emissiveIntensity = 0.3 + pulse * 0.5;
+    sineLine.material.emissiveIntensity = 0.4 + pulse * 0.7;
+    capStripe.material.emissiveIntensity = 0.3 + pulse * 0.5;
+    copperMaterial.emissiveIntensity = 0.1 + pulse * 0.16;
+    particleMaterial.opacity = 0.45 + pulse * 0.4;
 
     applyParticles(phase);
     controls.update();

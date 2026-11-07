@@ -240,8 +240,8 @@ export function mount(container, ctx = {}) {
       ],
       {
         margin: { l: 56, r: 56, t: 10, b: 44 },
-        xaxis: { title: { text: 'time (ms)' }, gridcolor: 'rgba(154,169,194,.12)' },
-        yaxis: { title: { text: 'voltage (V)' }, gridcolor: 'rgba(154,169,194,.12)' },
+        xaxis: { title: { text: 'time (ms)' }, gridcolor: 'rgba(38,53,46,.12)' },
+        yaxis: { title: { text: 'voltage (V)' }, gridcolor: 'rgba(38,53,46,.12)' },
         yaxis2: {
           title: { text: 'current (A)' },
           overlaying: 'y',

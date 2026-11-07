@@ -118,7 +118,7 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
       y0: 0,
       y1: 1,
       yref: 'paper',
-      line: { color: 'rgba(251,191,36,.85)', width: 1.4, dash: 'dot' },
+      line: { color: 'rgba(169,118,31,.85)', width: 1.4, dash: 'dot' },
     },
     {
       type: 'rect',
@@ -127,7 +127,7 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
       y0: 0,
       y1: 1,
       yref: 'paper',
-      fillcolor: 'rgba(53,217,255,.045)',
+      fillcolor: 'rgba(123,160,91,.045)',
       line: { width: 0 },
       layer: 'below',
     },
@@ -141,7 +141,7 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
       text: `f<sub>r</sub> = ${formatValue(fr, 2)} Hz`,
       showarrow: false,
       yanchor: 'bottom',
-      font: { size: 10, color: '#FBBF24' },
+      font: { size: 10, color: '#a9761f' },
     },
   ];
 
@@ -198,14 +198,14 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
           type: 'scatter',
           mode: 'markers',
           name: 'resonance',
-          marker: { color: PALETTE.amber, size: 10, line: { color: '#0B1324', width: 2 } },
+          marker: { color: PALETTE.amber, size: 10, line: { color: '#ffffff', width: 2 } },
           hovertemplate: 'f<sub>r</sub> = %{x:.2f} Hz<br>I<sub>max</sub> = %{y:.3f} A<extra></extra>',
         },
       ],
       {
         margin: { l: 60, r: 20, t: 24, b: 48 },
-        xaxis: { title: { text: 'frequency (Hz)' }, gridcolor: 'rgba(154,169,194,.12)' },
-        yaxis: { title: { text: 'current (A)' }, gridcolor: 'rgba(154,169,194,.12)' },
+        xaxis: { title: { text: 'frequency (Hz)' }, gridcolor: 'rgba(38,53,46,.12)' },
+        yaxis: { title: { text: 'current (A)' }, gridcolor: 'rgba(38,53,46,.12)' },
         shapes: resonanceShapes(res.fr),
         annotations: resonanceAnnotations(res.fr),
         showlegend: false,
@@ -221,8 +221,8 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
       ],
       {
         margin: { l: 60, r: 20, t: 24, b: 48 },
-        xaxis: { title: { text: 'frequency (Hz)' }, gridcolor: 'rgba(154,169,194,.12)' },
-        yaxis: { title: { text: 'reactance / impedance (Ω)' }, gridcolor: 'rgba(154,169,194,.12)' },
+        xaxis: { title: { text: 'frequency (Hz)' }, gridcolor: 'rgba(38,53,46,.12)' },
+        yaxis: { title: { text: 'reactance / impedance (Ω)' }, gridcolor: 'rgba(38,53,46,.12)' },
         shapes: [
           {
             type: 'line',
@@ -231,7 +231,7 @@ BW = f<sub>2</sub> − f<sub>1</sub> = R / (2πL)</div>
             y0: 0,
             y1: 1,
             yref: 'paper',
-            line: { color: 'rgba(251,191,36,.6)', width: 1, dash: 'dot' },
+            line: { color: 'rgba(169,118,31,.6)', width: 1, dash: 'dot' },
           },
         ],
         showlegend: true,

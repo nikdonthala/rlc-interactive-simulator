@@ -181,11 +181,11 @@ export function mount(container) {
           name: 'RMS current',
           marker: {
             color: [PALETTE.cyan, PALETTE.amber, PALETTE.violet, PALETTE.blue],
-            line: { color: 'rgba(7,11,24,.6)', width: 1 },
+            line: { color: 'rgba(255,255,255,.6)', width: 1 },
           },
           text: values.map((v) => `${formatValue(v, 3)} A`),
           textposition: 'outside',
-          textfont: { size: 10, color: '#C6D3E6' },
+          textfont: { size: 10, color: '#3a4a41' },
           hovertemplate: '%{x}: %{y:.4~f} A<extra></extra>',
         },
       ],
